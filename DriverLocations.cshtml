@@ -1,0 +1,25 @@
+@model List<MagezaPMS.Models.ViewModels.DriverLocationDisplayViewModel>
+@{ ViewBag.Title = "Driver Locations"; }
+
+<h3>Driver Locations</h3>
+<table class="table table-bordered bg-white">
+    <thead class="table-success"><tr><th>Driver</th><th>Latitude</th><th>Longitude</th><th>Last Ping</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.DriverName</td>
+            <td>@d.Latitude</td>
+            <td>@d.Longitude</td>
+            <td>@(d.RecordedAt == DateTime.MinValue ? "No data yet" : d.RecordedAt.ToString("dd MMM HH:mm:ss"))</td>
+            <td>
+                @if (d.RecordedAt != DateTime.MinValue)
+                {
+                    <a class="btn btn-sm btn-outline-primary" target="_blank"
+                       href="https://www.google.com/maps?q=@d.Latitude,@d.Longitude">View on Map</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

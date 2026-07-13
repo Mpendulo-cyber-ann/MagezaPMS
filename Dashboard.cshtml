@@ -1,0 +1,41 @@
+@model List<MagezaPMS.Models.Order>
+@{ ViewBag.Title = "My Deliveries"; }
+
+<h3>My Assigned Deliveries</h3>
+
+@if (!Model.Any())
+{
+    <p>You have no active deliveries right now.</p>
+}
+else
+{
+    <table class="table table-bordered bg-white">
+        <thead class="table-success"><tr><th>#</th><th>Customer</th><th>Address</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.OrderId</td>
+                <td>@o.Customer?.FullName (@o.Customer?.PhoneNumber)</td>
+                <td>@o.DeliveryAddress</td>
+                <td>R@o.TotalAmount.ToString("0.00")</td>
+                <td><span class="badge bg-info text-dark">@o.Status</span></td>
+                <td class="d-flex gap-2">
+                    @using (Html.BeginForm("MarkEnRoute", "Driver", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("orderId", o.OrderId)
+                        <button type="submit" class="btn btn-sm btn-warning">En Route</button>
+                    }
+                    @using (Html.BeginForm("MarkDelivered", "Driver", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("orderId", o.OrderId)
+                        <button type="submit" class="btn btn-sm btn-success">Delivered</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

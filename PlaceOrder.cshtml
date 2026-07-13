@@ -1,0 +1,56 @@
+@model MagezaPMS.Models.ViewModels.PlaceOrderViewModel
+@{ ViewBag.Title = "Place Order"; }
+
+<h3>Place a New Order</h3>
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+@using (Html.BeginForm("PlaceOrder", "Customer", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="card mb-3">
+        <div class="card-body">
+            <table class="table">
+                <thead><tr><th>Product</th><th>Price</th><th>Available Stock</th><th>Quantity</th></tr></thead>
+                <tbody>
+                @for (int i = 0; i < Model.Products.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            @Html.HiddenFor(m => m.Products[i].ProductId)
+                            @Html.HiddenFor(m => m.Products[i].ProductName)
+                            @Html.HiddenFor(m => m.Products[i].UnitPrice)
+                            @Html.HiddenFor(m => m.Products[i].AvailableStock)
+                            @Model.Products[i].ProductName
+                        </td>
+                        <td>R@Model.Products[i].UnitPrice.ToString("0.00")</td>
+                        <td>@Model.Products[i].AvailableStock</td>
+                        <td style="max-width:120px">
+                            @Html.TextBoxFor(m => m.Products[i].Quantity, new { @class = "form-control", type = "number", min = "0", max = Model.Products[i].AvailableStock })
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Delivery Option</h5>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="NeedsDelivery" id="pickup" value="false" checked />
+                <label class="form-check-label" for="pickup">I will collect from the farm (Pickup)</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="NeedsDelivery" id="delivery" value="true" />
+                <label class="form-check-label" for="delivery">Deliver to my address</label>
+            </div>
+            <div class="mt-2">
+                @Html.LabelFor(m => m.DeliveryAddress)
+                @Html.TextBoxFor(m => m.DeliveryAddress, new { @class = "form-control", placeholder = "Required only if delivery is selected" })
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success btn-lg">Submit Order</button>
+}

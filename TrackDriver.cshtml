@@ -1,0 +1,24 @@
+@model MagezaPMS.Models.ViewModels.DriverLocationDisplayViewModel
+@{ ViewBag.Title = "Track Driver"; }
+
+<h3>Tracking Driver for Order #@Model.CurrentOrderId</h3>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Driver:</strong> @Model.DriverName</p>
+        @if (Model.RecordedAt == DateTime.MinValue)
+        {
+            <p class="text-muted">No GPS ping received yet. Check back shortly.</p>
+        }
+        else
+        {
+            <p><strong>Last known position:</strong> Lat @Model.Latitude, Lng @Model.Longitude</p>
+            <p><strong>Last updated:</strong> @Model.RecordedAt.ToString("dd MMM yyyy HH:mm:ss")</p>
+            <a class="btn btn-outline-primary" target="_blank"
+               href="https://www.google.com/maps?q=@Model.Latitude,@Model.Longitude">
+                Open in Google Maps
+            </a>
+        }
+    </div>
+</div>
+<a class="btn btn-secondary mt-3" href="@Url.Action("Dashboard")">Back to My Orders</a>

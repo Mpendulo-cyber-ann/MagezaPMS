@@ -1,0 +1,44 @@
+@model MagezaPMS.Models.ViewModels.DriverLocationUpdateViewModel
+@{ ViewBag.Title = "Update My Location"; }
+
+<h3>Update My Location</h3>
+<p>Tap the button below to send your current GPS position to the admin and to customers tracking their delivery.</p>
+
+<button id="btnShare" class="btn btn-success btn-lg">📍 Share My Current Location</button>
+<div id="result" class="mt-3"></div>
+
+@section Scripts {
+<script>
+    document.getElementById('btnShare').addEventListener('click', function () {
+        var resultDiv = document.getElementById('result');
+        if (!navigator.geolocation) {
+            resultDiv.innerHTML = '<div class="alert alert-danger">Geolocation is not supported on this device.</div>';
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(function (position) {
+            var lat = position.coords.latitude;
+            var lng = position.coords.longitude;
+
+            fetch('@Url.Action("UpdateLocation", "Driver")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'Latitude=' + lat + '&Longitude=' + lng + '&__RequestVerificationToken=' + document.querySelector('input[name="__RequestVerificationToken"]').value
+            })
+            .then(r => r.json())
+            .then(data => {
+                resultDiv.innerHTML = '<div class="alert alert-success">Location updated: ' + lat.toFixed(6) + ', ' + lng.toFixed(6) + '</div>';
+            })
+            .catch(err => {
+                resultDiv.innerHTML = '<div class="alert alert-danger">Failed to update location.</div>';
+            });
+        }, function (err) {
+            resultDiv.innerHTML = '<div class="alert alert-danger">Could not get your location: ' + err.message + '</div>';
+        });
+    });
+</script>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+}

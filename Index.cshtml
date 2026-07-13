@@ -1,0 +1,30 @@
+@{
+    ViewBag.Title = "Welcome";
+}
+<div class="p-5 mb-4 bg-white rounded shadow-sm">
+    <h1 class="display-6">Welcome to Mageza Poultry Management System</h1>
+    <p class="lead">Fresh live chickens (R120 each) and 30-egg trays (R55 each), farmed and delivered across Gauteng.</p>
+    <a class="btn btn-success btn-lg" href="@Url.Action("Register","Account")">Get Started</a>
+    <a class="btn btn-outline-success btn-lg" href="@Url.Action("Login","Account")">Login</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5>🐓 Live Chickens</h5>
+            <p>R120.00 per chicken. Order as many as you need.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5>🥚 Egg Trays</h5>
+            <p>R55.00 per tray of 30 eggs, farm fresh.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5>🚚 Delivery or Pickup</h5>
+            <p>Choose delivery and track your driver in real time, or collect from the farm.</p>
+        </div></div>
+    </div>
+</div>

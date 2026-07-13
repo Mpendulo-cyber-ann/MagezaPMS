@@ -1,0 +1,51 @@
+@model List<MagezaPMS.Models.Order>
+@{ ViewBag.Title = "Orders"; }
+
+<h3>Orders</h3>
+<div class="mb-3">
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders")">All</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "Pending" })">Pending</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "Confirmed" })">Confirmed</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "Preparing" })">Preparing</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "OutForDelivery" })">Out For Delivery</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "ReadyForPickup" })">Ready For Pickup</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "Completed" })">Completed</a>
+    <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Orders", new { status = "Cancelled" })">Cancelled</a>
+</div>
+
+<table class="table table-bordered bg-white">
+    <thead class="table-success"><tr><th>#</th><th>Customer</th><th>Total</th><th>Delivery</th><th>Status</th><th>Update Status</th></tr></thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.OrderId</td>
+            <td>@o.Customer?.FullName</td>
+            <td>R@o.TotalAmount.ToString("0.00")</td>
+            <td>@(o.NeedsDelivery ? "Delivery" : "Pickup")</td>
+            <td><span class="badge bg-info text-dark">@o.Status</span></td>
+            <td>
+                @using (Html.BeginForm("UpdateOrderStatus", "Admin", FormMethod.Post, new { @class = "d-flex gap-2" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("orderId", o.OrderId)
+                    <select name="newStatus" class="form-select form-select-sm">
+                        @foreach (var s in new[] { "Pending", "Confirmed", "Preparing", "OutForDelivery", "ReadyForPickup", "Completed", "Cancelled" })
+                        {
+                            if (s == o.Status)
+                            {
+                                <option value="@s" selected="selected">@s</option>
+                            }
+                            else
+                            {
+                                <option value="@s">@s</option>
+                            }
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-success">Save</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

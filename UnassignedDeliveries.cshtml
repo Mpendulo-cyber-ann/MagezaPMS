@@ -1,0 +1,46 @@
+@model List<MagezaPMS.Models.Order>
+@{
+    ViewBag.Title = "Assign Drivers";
+    var drivers = ViewBag.Drivers as List<MagezaPMS.Models.User>;
+}
+
+<h3>Orders Awaiting Driver Assignment</h3>
+
+@if (!Model.Any())
+{
+    <p>No delivery orders currently need a driver.</p>
+}
+else
+{
+    <table class="table table-bordered bg-white">
+        <thead class="table-success"><tr><th>#</th><th>Customer</th><th>Address</th><th>Total</th><th>Assign Driver</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.OrderId</td>
+                <td>@o.Customer?.FullName (@o.Customer?.PhoneNumber)</td>
+                <td>@o.DeliveryAddress</td>
+                <td>R@o.TotalAmount.ToString("0.00")</td>
+                <td>
+                    @using (Html.BeginForm("AssignDriver", "Admin", FormMethod.Post, new { @class = "d-flex gap-2" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("OrderId", o.OrderId)
+                        <select name="DriverId" class="form-select form-select-sm">
+                            @if (drivers != null)
+                            {
+                                foreach (var d in drivers)
+                                {
+                                    <option value="@d.UserId">@d.FullName</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-success">Assign</button>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

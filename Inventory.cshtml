@@ -1,0 +1,26 @@
+@model List<MagezaPMS.Models.Inventory>
+@{ ViewBag.Title = "Inventory"; }
+
+<h3>Inventory Management</h3>
+<table class="table table-bordered bg-white">
+    <thead class="table-success"><tr><th>Product</th><th>Current Stock</th><th>Last Updated</th><th>Set New Level</th></tr></thead>
+    <tbody>
+    @foreach (var inv in Model)
+    {
+        <tr>
+            <td>@inv.Product.ProductName</td>
+            <td>@inv.QuantityOnHand</td>
+            <td>@inv.LastUpdatedAt.ToString("dd MMM yyyy HH:mm")</td>
+            <td>
+                @using (Html.BeginForm("SetStock", "Admin", FormMethod.Post, new { @class = "d-flex gap-2" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("productId", inv.ProductId)
+                    <input type="number" name="newQuantity" class="form-control form-control-sm" value="@inv.QuantityOnHand" style="max-width:120px" />
+                    <button type="submit" class="btn btn-sm btn-success">Update</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

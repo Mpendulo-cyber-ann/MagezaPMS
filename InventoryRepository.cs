@@ -8,18 +8,14 @@ namespace MagezaPMS.DAL.Repositories
     public class InventoryRepository
     {
         private readonly MagezaDbContext _db;
-
         public InventoryRepository(MagezaDbContext db)
         {
             _db = db;
         }
-
         public List<Inventory> GetAll() =>
             _db.Inventory.OrderBy(i => i.Product.ProductName).ToList();
-
         public Inventory GetByProduct(int productId) =>
             _db.Inventory.FirstOrDefault(i => i.ProductId == productId);
-
         public int GetStock(int productId) =>
             _db.Inventory.Where(i => i.ProductId == productId)
                           .Select(i => i.QuantityOnHand)
@@ -34,7 +30,6 @@ namespace MagezaPMS.DAL.Repositories
             inv.LastUpdatedAt = DateTime.Now;
             _db.SaveChanges();
         }
-
         /// <summary>Admin can directly correct/set stock levels.</summary>
         public void SetStock(int productId, int newQuantity, int adminUserId)
         {
@@ -45,16 +40,13 @@ namespace MagezaPMS.DAL.Repositories
             _db.SaveChanges();
         }
     }
-
     public class DriverLocationRepository
     {
         private readonly MagezaDbContext _db;
-
         public DriverLocationRepository(MagezaDbContext db)
         {
             _db = db;
         }
-
         public void RecordPing(int driverId, decimal lat, decimal lng)
         {
             _db.DriverLocations.Add(new DriverLocation
@@ -66,7 +58,6 @@ namespace MagezaPMS.DAL.Repositories
             });
             _db.SaveChanges();
         }
-
         /// <summary>Latest known location per driver, using LINQ group-by.</summary>
         public List<DriverLocation> GetLatestPerDriver()
         {
@@ -75,7 +66,6 @@ namespace MagezaPMS.DAL.Repositories
                        .Select(g => g.OrderByDescending(x => x.RecordedAt).First())
                        .ToList();
         }
-
         public DriverLocation GetLatestForDriver(int driverId) =>
             _db.DriverLocations
                .Where(dl => dl.DriverId == driverId)

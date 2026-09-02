@@ -11,14 +11,12 @@ namespace MagezaPMS.Controllers
     public class AccountController : Controller
     {
         private readonly MagezaDbContext _db = new MagezaDbContext();
-
         [HttpGet]
         public ActionResult Login()
         {
             if (Session["UserId"] != null) return RedirectToRoleHome();
             return View(new LoginViewModel());
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Login(LoginViewModel model)
@@ -33,7 +31,6 @@ namespace MagezaPMS.Controllers
                 ModelState.AddModelError("", "Invalid email or password.");
                 return View(model);
             }
-
             Session["UserId"] = user.UserId;
             Session["UserName"] = user.FullName;
             Session["UserRole"] = user.Role;
@@ -42,13 +39,11 @@ namespace MagezaPMS.Controllers
 
             return RedirectToRoleHome();
         }
-
         [HttpGet]
         public ActionResult Register()
         {
             return View(new RegisterViewModel());
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Register(RegisterViewModel model)
@@ -61,7 +56,6 @@ namespace MagezaPMS.Controllers
                 ModelState.AddModelError("Email", "An account with this email already exists.");
                 return View(model);
             }
-
             // Public self-registration is always as Customer.
             var user = userRepo.RegisterCustomer(model.FullName, model.Email, model.Password, model.PhoneNumber, model.Address);
 
@@ -71,7 +65,6 @@ namespace MagezaPMS.Controllers
 
             return RedirectToAction("Dashboard", "Customer");
         }
-
         public ActionResult Logout()
         {
             Session.Clear();
@@ -79,12 +72,10 @@ namespace MagezaPMS.Controllers
             FormsAuthentication.SignOut();
             return RedirectToAction("Login");
         }
-
         public ActionResult AccessDenied()
         {
             return View();
         }
-
         private ActionResult RedirectToRoleHome()
         {
             var role = Session["UserRole"] as string;
@@ -96,7 +87,6 @@ namespace MagezaPMS.Controllers
                 default: return RedirectToAction("Dashboard", "Customer");
             }
         }
-
         protected override void Dispose(bool disposing)
         {
             _db.Dispose();
